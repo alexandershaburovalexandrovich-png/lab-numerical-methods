@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.venv/
+venv/
+
+# Локальный стенд приёма работ (артефакты запуска)
+site/uploads/
+site/state.json
+site/variants/
+
+# Клон публикации SourceCraft Sites (генерируется build_static_site.py из site/)
+sites/
+
+# Логи и служебное
+*.log
