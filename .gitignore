@@ -14,6 +14,9 @@ site/run/
 site/.env
 site/.server_pid
 site/index.live.bak.html
+# Конфигурация с секретами (ключи/пароли) — задаются через env-переменные (LLM_*/SMTP_*)
+site/llm_config.json
+site/smtp_config.json
 
 # Клон публикации SourceCraft Sites (генерируется build_static_site.py из site/)
 sites/
