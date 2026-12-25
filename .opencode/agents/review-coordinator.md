@@ -5,6 +5,7 @@ permission:
   edit: deny
   bash: deny
   webfetch: deny
+  task: allow
   skill:
     "*": deny
     "check-lab-work": allow
