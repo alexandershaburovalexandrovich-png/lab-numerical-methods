@@ -1,3 +1,15 @@
+---
+description: "Формальный ревьюер лабораторной работы: титульный лист vs эталон, структура разделов, читаемость PDF/DOCX, оформление (12 б)"
+mode: subagent
+permission:
+  edit: deny
+  bash: deny
+  webfetch: deny
+  skill:
+    "*": deny
+    "check-lab-work": allow
+---
+
 # review-formal
 
 Формальный ревьюер лабораторной работы. Проверяет соответствие формальным требованиям,

@@ -1,3 +1,15 @@
+---
+description: "Критический ревьюер («адвокат дьявола»): перепроверяет спорные баллы >5 и слабые места, границы «Итого» 0-100 и допуска 40/80"
+mode: subagent
+permission:
+  edit: deny
+  bash: deny
+  webfetch: deny
+  skill:
+    "*": deny
+    "check-lab-work": allow
+---
+
 # review-critic
 
 Критический ревьюер. Ищет слабые места в работе и перепроверяет спорные баллы,
