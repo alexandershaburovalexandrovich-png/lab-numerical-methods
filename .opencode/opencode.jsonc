@@ -2,9 +2,21 @@
   "$schema": "https://opencode.ai/config.json",
   "instructions": "AGENTS.md",
   "commands": {
-    "review-coordinator": "Вызвать агента @review-coordinator для проверки лабораторной работы (разворачивает review-formal -> review-quality -> review-critic и сводит итог). Аргумент — путь к файлу работы (PDF/DOCX).",
-    "check-lab-work": "Проверить работу по критериям (скилл check-lab-work): разбор DOCX/PDF, эталонный титульный лист, реальный запуск листинга, построчная оценка 0-100 -> 0-80, Excel-отчёты + PDF «Вариант№.pdf», блиц.",
-    "document-selfcheck": "Самопроверка документа по тем же критериям (скилл document-selfcheck): блок «Проверка по эталонному титульному листу», Excel+PDF, переходное правило 0-100 -> 0-80.",
-    "sourcecraft-sites": "Опубликовать статический сайт на SourceCraft Sites (скилл sourcecraft-sites, CLI src, sites/lab-numerical-methods/)."
+    "review-coordinator": {
+      "description": "Проверить лабораторную работу по 80-балльным критериям через агента-координатора (разворачивает review-formal -> review-quality -> review-critic и сводит итог).",
+      "template": "Проверь лабораторную работу по критериям проекта (AGENTS.md, .opencode/skills/check-lab-work/references/project-agents-context.md). Файл: {{input}}. Разверни ревью: @review-coordinator -> @review-formal -> @review-quality -> @review-critic. Каждый балл построчно обоснован цитатой из работы. Не изменяй исходный файл."
+    },
+    "check-lab-work": {
+      "description": "Проверка работы по критериям (скилл check-lab-work): разбор DOCX/PDF, эталонный титульный лист, реальный запуск листинга, построчная оценка 0-100 -> 0-80, Excel-отчёты + PDF Вариант№.pdf, блиц.",
+      "template": "Выполни /check-lab-work для файла {{input}} по процедуре из скилла: извлеки текст, сверись с эталонным титульным листом, реально запусти листинг, оцени по 80-балльной шкале, собери книгу и PDF Вариант<номер>.pdf, отчитайся таблицей."
+    },
+    "document-selfcheck": {
+      "description": "Самопроверка документа по тем же критериям (скилл document-selfcheck): блок «Проверка по эталонному титульному листу», Excel+PDF, переходное правило 0-100 -> 0-80.",
+      "template": "Выполни /document-selfcheck для {{input}}: самопроверка по критериям, проверка эталонного титульного листа, Excel-отчёт и PDF, построчная оценка 0-100 -> 0-80."
+    },
+    "sourcecraft-sites": {
+      "description": "Публикация статического сайта на SourceCraft Sites (скилл sourcecraft-sites, CLI src, sites/lab-numerical-methods/).",
+      "template": "Опубликуй статический сайт приём-блиц на SourceCraft Sites через /sourcecraft-sites: репозиторий preacher1986/lab-numerical-methods, root site, ref main."
+    }
   }
 }
