@@ -10,6 +10,10 @@ venv/
 site/uploads/
 site/state.json
 site/variants/
+site/run/
+site/.env
+site/.server_pid
+site/index.live.bak.html
 
 # Клон публикации SourceCraft Sites (генерируется build_static_site.py из site/)
 sites/

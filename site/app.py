@@ -10,6 +10,7 @@
 import os, re, json, random, datetime, unicodedata, smtplib, ssl, hashlib
 import subprocess
 import urllib.request, urllib.error
+import sys
 from collections import Counter
 from flask import Flask, request, jsonify, send_from_directory
 from email.message import EmailMessage
@@ -18,6 +19,10 @@ from openpyxl.comments import Comment
 import pymupdf
 from docx import Document
 import zipfile
+# gigachat.py лежит рядом с app.py (в site/); гарантируем, что каталог модуля в sys.path
+_dir = os.path.dirname(os.path.abspath(__file__))
+if _dir not in sys.path:
+    sys.path.insert(0, _dir)
 from gigachat import resolve_config, configured, chat_completions
 
 # ---------- dotenv (без внешних зависимостей): site/.env > окружение процесса ----------
@@ -52,7 +57,9 @@ def grade80(w):
 
 WORK_MAX, BLITZ_MAX, BLITZ_OPEN_MIN, PASS_TOTAL = 80, 20, 40, 40
 
-BASE = r'C:\Users\Александр Шабуров\OneDrive\Desktop\projectminobr'
+_dir = os.path.dirname(os.path.abspath(__file__))
+# корень проекта = каталог, в котором лежит папка site/ (работает и локально, и на Render)
+BASE = os.path.dirname(_dir)
 SITE = os.path.join(BASE, 'site')
 FILES_DIR = os.path.join(SITE, 'static', 'files')
 UPLOADS = os.path.join(SITE, 'uploads')

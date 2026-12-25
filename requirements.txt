@@ -1,0 +1,5 @@
+flask>=2.2
+gunicorn>=21
+openpyxl>=3.1
+pymupdf>=1.23
+python-docx>=1.1
