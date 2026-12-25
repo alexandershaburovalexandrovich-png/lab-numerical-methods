@@ -56,6 +56,7 @@ def grade80(w):
         return 'не зачтено'
 
 WORK_MAX, BLITZ_MAX, BLITZ_OPEN_MIN, PASS_TOTAL = 80, 20, 40, 40
+BLITZ_OPEN_MIN_100 = 50  # 40/80 в 100-балльной шкале; единый порог допуска к блицу во всех ветках
 
 _dir = os.path.dirname(os.path.abspath(__file__))
 # корень проекта = каталог, в котором лежит папка site/ (работает и локально, и на Render)
@@ -290,7 +291,7 @@ def grade_work(path):
     score=min(100,max(0,et//2*2 + (25 if code and met>=4 else 12 if code else 0)+s32+s33+s4+s5+s6))
     score=int(round(score/5)*5)
     grade=grade80(score)
-    return {'score':score,'grade':grade,'blitz_open':score>=60,'imgs':imgs,'methods':met,'et_tokens':et}
+    return {'score':score,'grade':grade,'blitz_open':score>=BLITZ_OPEN_MIN_100,'imgs':imgs,'methods':met,'et_tokens':et}
 
 def _code_listing(t):
     lines=[l for l in t.splitlines() if re.match(r'\s*(def |import |#|return |while |for |M1 |A, B|\w+\s*=)',l)]
@@ -397,7 +398,7 @@ def parse_llm_ev(content):
     bonus=int(d.get('bonus',0)); penalties=int(d.get('penalties',0))
     s2=int(d.get('s2',0)); s3=int(d.get('s3',0)); s4=int(d.get('s4',0)); s5=int(d.get('s5',0)); s6=int(d.get('s6',0))
     grade=d.get('grade') or ('отлично' if score>=90 else 'хорошо' if score>=75 else 'удовлетворительно' if score>=60 else 'не зачтено')
-    ev={'score':max(0,min(80,int(score))),'grade':grade80(score),'blitz_open':score>=40,'imgs':0,'methods':0,'et':0,'detail':'LLM-оценка по скиллу (80-шкала, GigaChat/совместимый путь): '+str(d.get('evidence',''))[:300],
+    ev={'score':max(0,min(80,int(score))),'grade':grade80(score),'blitz_open':score>=BLITZ_OPEN_MIN_100,'imgs':0,'methods':0,'et':0,'detail':'LLM-оценка по скиллу (80-шкала, GigaChat/совместимый путь): '+str(d.get('evidence',''))[:300],
         's2':s2,'s3':s3,'s4':s4,'s5':s5,'s6':s6,'bonus':bonus,'penalties':penalties,'llm':True}
     return ev
 
@@ -442,7 +443,7 @@ def evidence(t,imgs,tabs,code):
     score=min(100,max(0,s2+s3+s4+s5))
     score=int(round(score/5)*5)
     grade=grade80(score)
-    return {'score':score,'grade':grade,'blitz_open':score>=60,'variant':variants[0] if variants else '0',
+    return {'score':score,'grade':grade,'blitz_open':score>=BLITZ_OPEN_MIN_100,'variant':variants[0] if variants else '0',
             's2':s2,'s21':s21,'s22':s22,'s23':s23,'s24':s24,'s3':s3,'s31':s31,'s32':s32,'s33':s33,'s34':s34,
             's4':s4,'s5':s5,'s51':s51,'s52':s52,'met':met,'et':et,'imgs':imgs,'tabs':tabs,'rc':code.get('rc')}
 
