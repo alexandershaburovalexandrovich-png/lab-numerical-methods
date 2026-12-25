@@ -61,7 +61,7 @@ OVERRIDE_JS = r"""
 
 html = open(SERVED, encoding='utf-8').read()
 if 'var STATIC' not in html:
-    html = html.replace('</body>', OVERRIDE_JS + '\n</body>', 1)
+    html = html.replace('</body>', '<script>\n' + OVERRIDE_JS + '\n</script>\n</body>', 1)
 
 os.makedirs(FILES_DIR, exist_ok=True)
 open(os.path.join(SITE_DIR, 'index.html'), 'w', encoding='utf-8').write(html)

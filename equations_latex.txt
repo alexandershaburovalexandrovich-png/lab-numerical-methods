@@ -1,0 +1,33 @@
+% Варианты заданий — уравнения в LaTeX
+\begin{enumerate}
+  \item \ln x + x - 2 = 0
+  \item \ln x + x^{2} - 8 = 0
+  \item \ln x + 2x^{2} - 6 = 0
+  \item 2 \ln x - x^{2} + 5 = 0
+  \item 2 \ln x + 2x - 3 = 0
+  \item \sin x + x^{2} - 1 = 0
+  \item \sin x + 2x^{2} - 5 = 0
+  \item \sin x - x + 3 = 0
+  \item 3 \sin x - x^{2} + 4 = 0
+  \item 3 \sin x + x - 2 = 0
+  \item \cos x + x^{3} - 2 = 0
+  \item \cos x + 2x - 3 = 0
+  \item \cos x - x^{3} + 2 = 0
+  \item \ln x - x^{2} + 5 = 0
+  \item \ln x + 2x - 3 = 0
+  \item 2 \ln x + x - 2 = 0
+  \item 2 \ln x + x^{2} - 3 = 0
+  \item 2 \ln x + 2x^{2} - 6 = 0
+  \item \sin x - x^{2} + 4 = 0
+  \item \sin x + x - 2 = 0
+  \item 3 \sin x + x^{2} - 1 = 0
+  \item \sin x + 2x^{2} - 5 = 0
+  \item 3 \sin x - x + 3 = 0
+  \item \cos x + x - 2 = 0
+  \item \cos x + 3x - 6 = 0
+  \item 2 \ln^2 x + 2x^{2} - 3 = 0
+  \item 2 \ln x + x - 7 = 0
+  \item 2 \ln x + 0.01x^{2} = 0
+  \item \ln^2 x + 0.25x - 3 = 0
+  \item \ln x + x^{2} - 3 = 0
+\end{enumerate}
